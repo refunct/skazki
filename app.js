@@ -16,7 +16,7 @@ auto.addEventListener('change',()=>{save('auto',auto.checked);updateAuto();});
 const musicButton=$('musicToggle'), musicLabel=$('musicLabel');
 let musicWanted=get('music',cfg.musicEnabled!==false)!==false, musicStarted=false, musicContext=null, musicGain=null, musicSource=null, musicLoading=null, musicFailed=false, musicPending=false, musicRequest=0;
 const boundedGain=(v,fallback,max)=>Number.isFinite(Number(v))?Math.max(0,Math.min(max,Number(v))):fallback;
-const musicIdle=boundedGain(cfg.musicIdleGain,.065,.15), musicStory=Math.min(musicIdle,boundedGain(cfg.musicStoryGain,.025,.06));
+const musicIdle=boundedGain(cfg.musicIdleGain,.32,.5), musicStory=Math.min(musicIdle,boundedGain(cfg.musicStoryGain,.17,.25));
 function musicUI(){const on=musicWanted&&musicStarted&&musicContext?.state==='running';musicButton.setAttribute('aria-pressed',String(on||musicWanted&&musicPending));musicLabel.textContent=musicWanted&&musicPending?'Загрузка музыки…':musicFailed?'Музыка недоступна — повторить':on?'Фоновая музыка: вкл.':'Включить фоновую музыку';}
 function adjustMusic(){if(!musicContext||!musicGain)return;const voice=playingRequested||(!audio.paused&&!audio.ended&&!audio.error);const level=musicWanted&&musicStarted&&!document.hidden?(voice?musicStory:musicIdle):0;const now=musicContext.currentTime;musicGain.gain.cancelScheduledValues(now);musicGain.gain.setTargetAtTime(level,now,.14);}
 async function startMusic(){
